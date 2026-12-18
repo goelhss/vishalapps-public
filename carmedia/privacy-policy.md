@@ -1,46 +1,85 @@
-# CarMedia Privacy Policy
+# PersonalConsole Privacy Policy
 
-Effective date: November 27, 2026
+Effective date: December 18, 2026
 
-CarMedia is a personal music and podcast application with optional user-enabled tools. It does not include advertising. The optional Gemini Nano feature uses Google ML Kit, whose diagnostic collection is described below. CarMedia is an independent application and is not affiliated with Google, Finnhub, Sigma, participating libraries, or podcast publishers.
+PersonalConsole (formerly CarMedia) is a personal music and podcast app with optional tools that you turn on. It has no advertising and no analytics SDK of its own. PersonalConsole is an independent app. It is not affiliated with Google, Apple, Open-Meteo, LRCLIB, Finnhub, Sigma, participating libraries, or podcast publishers.
 
-The developer does not receive or sell your schedule text or Nano output. Google ML Kit collects SDK diagnostics when initialized for the optional Nano feature, as described below. Any network transfers described below go directly from the user's device to a service the user has chosen for the requested feature, such as the user's own Google Drive account, a media search provider, a podcast publisher, Finnhub, Sigma, or a selected library catalog.
+The developer runs no server for PersonalConsole, so the developer does not receive, sell, or share your personal data, such as your music, chats, notes, location, contacts, or schedules. There is one exception you should know about: the optional Gemini Nano feature uses Google ML Kit, and Google ML Kit collects diagnostic data about the app and device when that feature is used. See "Optional Gemini Nano and Local Prompts" below.
+
+Every other network request described here goes straight from your phone to a service you chose for that feature. Examples include your own Google Drive account, Apple's podcast directory, a podcast publisher, LRCLIB, Open-Meteo, Finnhub, Sigma, or a library catalog you selected. These services receive normal connection information, such as your IP address and a basic description of the app or phone software making the request.
 
 ## Music And Podcasts
 
-CarMedia reads music files or folders that the user permits Android to expose. Music metadata, favourites, queues, and playback state are stored on the device. When the user chooses to find a podcast by name, the app sends the search term and storefront country to Apple's podcast directory. The search term can include a spelling or name variant suggested on the device. The app checks the selected public feed with its publisher before it is added. Feed and episode requests go to their publishers for verification, refresh, download, or playback.
+PersonalConsole reads only the music files or folders that you let Android share with it. Music details, favourites, queues and playback state stay on the phone.
 
-Lyrics search sends the song title and, when available, artist name to LRCLIB. If the user tries alternate titles, the app sends the selected search terms suggested on the device. It sends no music files or folder paths to the directory or lyrics service. These services and publishers receive standard connection information such as the device IP address.
+When you search for a podcast by name, the app sends the search term and your phone's region (country) to Apple's podcast directory. The search term can be a spelling or name variant suggested on the phone. Before a feed is added, the app checks it with its publisher. Feed and episode requests go to the publisher when you verify, refresh, download or play them.
+
+### Lyrics search
+
+Lyrics lookup sends a song title, and the performer when known, to LRCLIB. One search can try up to several versions of the title, taken from the song's tags, its file name (never the folder path), or suggestions made on the phone. If you turn on **Automatic lyric download** (off by default), the app looks up lyrics for the playing song in the same way without a tap, and keeps a result only when it clearly matches. Audio files, folder paths and Buddy conversations are never sent. Lyrics you choose can be saved on the phone.
 
 ## Accounts, Credentials, And Backups
 
-Library usernames may be stored locally and are included with ordinary settings backups. Library passwords stay in the phone's selected password manager or encrypted local credential store unless the user explicitly selects credential inclusion for an encrypted backup.
+Library usernames may be stored on the phone and are included in normal settings backups. Library passwords stay in the phone's selected password manager or in an encrypted store on the phone, unless you choose **Include credentials** and **Saved library catalog passwords** for a backup.
 
-Portable `.cmcfg` files are encrypted with a user-supplied Decode key. If the user connects Google Drive backup, CarMedia requests only the private Drive app-data permission and keeps one app backup hidden from normal My Drive. The default keyless Google backup excludes passwords and API keys. Optional credential backup encrypts the complete payload with a user-supplied Decode key. CarMedia never includes Google OAuth tokens, biometric Decode-key material, device identifiers, diagnostics, or transient caches in these backups.
+Portable `.cmcfg` backup files are always encrypted with a Decode key that you supply. If you connect Google Drive backup, PersonalConsole asks only for the private Drive app-data permission and keeps one app backup that is hidden from your normal My Drive. The default Google backup (with no Decode key) leaves out passwords and API keys. For either kind of backup, **Include credentials** lets you choose the Finnhub API key and saved library catalog passwords separately. Google backup then encrypts the whole backup with your Decode key. Backups never include Google sign-in tokens, biometric Decode-key material, device identifiers, diagnostics, request drafts, transient caches, Buddy chat history, or Call contacts.
 
 ## Optional Features
 
-Optional features are disabled on a new installation and are enabled only by the user.
+Optional tools are turned on by you, mostly through Settings → Grid. Their permissions are requested only when you use them.
 
-- Stocks sends requested ticker symbols and the user's own Finnhub API key to Finnhub. The key is stored securely on the device and is excluded from ordinary backups. CarMedia does not bundle a shared key, redistribute a common data feed, or provide investment advice.
-- Maps requests foreground location when you choose to save your current position. Parking history stores the coordinates and time after you confirm. Opening a saved parking location passes those coordinates to Google Maps. You can delete an entry or clear the history in the app. Parking history is included in manual local and Google Drive backups, and can be included in Android backup and device transfer when enabled.
-- Sigma Schedule requests public schedule data from Sigma Martial Arts.
-- Library Cards generates Codabar barcodes locally from saved numeric card numbers and connects to a selected catalog only when the user chooses a catalog action. Users may save custom HTTPS library links. CarMedia identifies and confirms a custom destination before trying saved credentials there.
-- Voice controls and Voice Memos request microphone access only when used. System speech recognition is handled by the recognition provider configured on the phone.
-- Feature Requests can use user-selected folders and photos. Files are created or shared only after a user action.
-- Diagnostics are off by default. If enabled, logs may contain media names or folder information and leave the device only when the user shares them.
+- **Buddy profile ("Get to know me").** Stores the preferences you review and save on the phone. Saved sections can be included in settings backups, including private Drive backup if you use it, and in Android backup or device transfer where eligible. Clearing the profile does not erase copies already in earlier backups. Profile dictation uses on-device speech recognition when available. Drafts are not backed up.
+- **Buddy weather.** Off until your first weather question. Buddy then asks you to choose **Use location** or **City only** (or Cancel). Weather is fetched only when you ask for it, from Open-Meteo:
+  - For a named place, Open-Meteo's place search receives only the place name before any comma. For example, "Cambridge, England" sends "Cambridge". The region is matched on your phone.
+  - The forecast request sends the latitude and longitude of the chosen place, the number of forecast days, and the units to use (°F and mph on US-region phones). For a named city these are the city's public coordinates.
+  - With **Use location**, Buddy takes one foreground location reading while you ask. If you asked about a named city with several matches, the reading is used only on the phone to pick the nearest one and is not sent. If you asked about weather "here", the reading is rounded to one decimal place (an area of about 11 km) before it is sent as the forecast location, even if you allowed precise location for another feature such as saving a parking spot.
+  - If location is off or unavailable, Buddy can use a fallback city that you save.
+  - Location readings and forecast results are not saved. See [Open-Meteo's terms and privacy information](https://open-meteo.com/en/terms).
+- **Buddy history.** Buddy keeps chat excerpts, short recaps, notes you ask it to remember, weather settings (automatic location on or off, fallback city), and the last weather request (city, day and time of day) in one encrypted file on the phone. The file is encrypted with a key held in Android's keystore and is excluded from all backups. The last weather request is used for follow-up questions for up to ten minutes. History stores only "Weather" placeholders, never forecast results or coordinates. In **History & settings** you can review or delete items, change how much is kept, turn off chat retention, or say "Forget everything". Ask and Floating Buddy share this history. The Buddy profile is stored separately.
+- **Buddy routines and reminders.** Greetings and reminders are scheduled and delivered on the phone. Setting a clock alarm opens your phone's Clock app. Routine settings are included in settings backups.
+- **Nearby.** Asks for approximate foreground location and takes one reading when you tap to use it. On Android 13 and later, the reading is rounded to two decimal places and passed to Android's built-in place-name service (the geocoder, usually provided by Google) to show your area's name. When you choose a place category, Google Maps opens with your location, the category and, for restaurants, your optional cuisine choice. If Google Maps is not installed, the same search opens in your browser on google.com/maps. Your private Buddy preferences are not included in that search.
+- **Floating Buddy.** An optional phone shortcut that is shown over other apps. Its ongoing notification can hide the shortcut. The shortcut does not listen to you or read other apps.
+- **Stocks.** Sends the ticker symbols you ask for, and your own Finnhub API key, to Finnhub. The key is stored securely on the phone and is left out of ordinary backups. It is included only if you choose it for an encrypted backup. Stock data is subject to the terms of your Finnhub plan. PersonalConsole does not bundle a shared key or pass on a common data feed, and it does not give investment advice.
+- **Maps.** Asks for foreground location when you choose to save where you are. After you confirm, parking history stores the coordinates and time. Opening a saved spot passes its coordinates to Google Maps. You can delete one entry or clear the whole history in the app. Parking history is included in manual local and Google Drive backups, and can be included in Android backup and device transfer when those are on.
+- **Sigma Schedule.** Requests public schedule data from Sigma Martial Arts.
+- **Library Cards.** Makes Codabar barcodes on the phone from saved card numbers. It connects to a catalog only when you choose a catalog action. The built-in Medford setup uses the Minuteman Library Network. You can save your own HTTPS library links as unverified "Try it" entries. If you have saved credentials, PersonalConsole names the destination site and asks you to confirm before trying them on a custom catalog. Card photos are not bundled or selected.
+- **Call.** Stores the contact names, numbers and calling methods you enter, privately on the phone. It does not read, change, sync or export your phone's contacts. A Phone action passes the chosen number to the phone's calling app. Direct calls need the optional Phone permission. Without that permission, the app explains the setup needed and starts no call or dialer. WhatsApp calling is currently unavailable. Call contacts are left out of app and Android backups. You can delete them one at a time, or by clearing app data or uninstalling.
+- **Voice controls and Voice Memos.** These ask for microphone access only when used. Speech recognition is handled by the recognition service set up on the phone.
+- **Feature Requests.** Can attach photos you select or take, and opens a draft in your email app. Nothing is sent until you review the draft and tap Send.
+- **Diagnostics.** Off by default, and turned on only after you agree. Logs record app events, counts, durations and other non-personal state. They leave out credentials, API keys, card numbers, user names, media and recording names, paths, searches, voice transcripts, web addresses and request text. Logs leave the phone only when you choose Share or Send. Send opens an email draft for you to review rather than sending automatically.
 
 ## Optional Gemini Nano and Local Prompts
 
-When a user runs a feature that uses Nano, such as Read via LLM, Ask, or an alternate media lookup, PersonalConsole initializes Google ML Kit once per app process and may download or prepare Gemini Nano through Android's AICore service. At the user's request, the on-device model receives bounded public Sigma schedule text, available local Google Calendar records or saved church assignments, or the text typed/dictated into Ask LLM. For media assistance, the model uses the entered show name, the song filename and its title and artist tags, or the spoken podcast request and saved show names, depending on which action the user takes. The model runs locally. When the app uses a suggested term for a directory or lyrics search, that term is sent as described above. The Dictate control uses on-device speech recognition when available; it does not silently fall back to cloud speech. Prompt text and generated responses are processed on-device and are not sent to a cloud inference service. Calendar results are validated and displayed temporarily; they do not overwrite saved or manual schedules. General prompt drafts and completed responses may be retained in private activity saved state during navigation/recreation; no permanent chat-history store is created. The model has no app-control tools and cannot bypass website logins.
+When you use a feature that relies on Nano, such as Ask (Buddy), Floating Buddy, Read via LLM, or an alternate media name lookup, PersonalConsole starts Google ML Kit once per app session. It may also download or prepare Gemini Nano through Android's AICore service. At your request, the on-device model receives one of these, depending on the action you take:
 
-Google documents that ML Kit collects device and application information, user/device or other identifiers and per-installation identifiers, performance metrics, API configuration, input/output sizes, feature versions, event types and error codes for diagnostics and usage analytics. This SDK collection is separate from PersonalConsole's optional local diagnostic logs. The app defers ML Kit initialization until a feature requests Nano; users can use the app without this feature. Google encrypts this collected diagnostic data in transit and states that it is not transferred to third parties. See [Google's ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure) and [ML Kit terms and privacy](https://developers.google.com/ml-kit/terms).
+- bounded public Sigma schedule text
+- your Google Calendar entries on the phone, or saved church assignments
+- the text you type or dictate into Ask
+- for media help, the show name you enter, the song's file name with its title and artist tags, or your spoken podcast request with saved show names
+
+The model runs on the phone. Your prompts and its answers are not sent to a cloud AI service. If the app uses a suggested name for a podcast directory or lyrics search, that name is sent as described above. The Dictate button uses on-device speech recognition when available and does not quietly switch to cloud speech. Calendar results are checked and shown for a short time; they never overwrite saved or manual schedules. Buddy conversations are kept only in the encrypted Buddy history described above, which you control. The model has no tools to control the app and cannot get past website logins.
+
+Google says that ML Kit collects the following, for diagnostics and usage analytics:
+
+- device and app information
+- device and per-installation identifiers
+- performance metrics and API settings
+- input and output sizes (not their content)
+- feature versions, event types and error codes
+
+This is separate from PersonalConsole's optional diagnostic logs. ML Kit starts only when you use a Nano feature, and you can use the rest of the app without it. Google says it encrypts this data in transit and does not pass it to third parties. See [Google's ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure) and [ML Kit terms and privacy](https://developers.google.com/ml-kit/terms).
 
 ## Permissions And Retention
 
-CarMedia explains access immediately before opening Android's permission dialog or picker and offers a Not now choice. Audio-library permission is used only to find and play local audio. Voice-command microphone access does not save command audio in CarMedia, while Voice Memo access records a file in private app storage. Camera capture is performed by the phone's camera app and returns only the captured image. Android's photo and folder pickers grant CarMedia access only to the items or locations the user selects.
+PersonalConsole explains why it needs access right before Android's permission dialog or picker appears, and offers a **Not now** choice.
 
-Permissions can be revoked in Android Settings. App data, downloads, credentials, logs, and backups can be deleted from their corresponding in-app controls or by clearing or uninstalling the app. Google Drive backup is manual and runs only after the user taps Back up now.
+- **Audio library:** used only to find and play audio on the phone.
+- **Microphone:** voice commands do not save audio in PersonalConsole. Voice Memos record to private app storage.
+- **Camera:** photos are taken by the phone's camera app, which returns only the photo taken.
+- **Photo and folder pickers:** give PersonalConsole access only to the items or folders you pick.
+- **Location:** used only in the foreground and only when you ask, for Maps, Nearby and Buddy weather. PersonalConsole never tracks your location in the background.
+
+You can turn permissions off in Android Settings. You can delete app data, downloads, credentials, logs, Buddy history and backups with their controls in the app, or by clearing app data or uninstalling. Google Drive backup is manual only and runs only after you tap **Back up now**.
 
 ## Contact
 
