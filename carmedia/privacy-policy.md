@@ -89,6 +89,10 @@ Google says that ML Kit collects the following, for diagnostics and usage analyt
 
 This is separate from PersonalConsole's optional diagnostic logs. ML Kit starts only when you use a Nano feature, and you can use the rest of the app without it. Google says it encrypts this data in transit and does not pass it to third parties. See [Google's ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure) and [ML Kit terms and privacy](https://developers.google.com/ml-kit/terms).
 
+### Local action counts
+
+Buddy’s optional action counts are off by default. If enabled, the phone keeps totals for quick actions, input, corrections, Undo, cancellations and silent follow-ups, plus total processing time. These counters contain no audio, names or message text. They stay on the phone and reset on the next use after seven days. Choose Turn off and clear to delete them immediately.
+
 ## Permissions And Retention
 
 PersonalConsole explains why it needs access right before Android's permission dialog or picker appears, and offers a **Not now** choice.
